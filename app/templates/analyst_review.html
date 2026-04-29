@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="grid">
+    <div class="card">
+      <h2>Review: <code>{{ sub.submission_id }}</code></h2>
+      <div class="note">
+        <strong>Status</strong>: <span class="badge neutral">{{ sub.status }}</span><br/>
+        <strong>IOC Type</strong>: {{ sub.ioc_type.value }}<br/>
+        <strong>Targeted Disclosure</strong>: {{ "Yes" if sub.targeted_disclosure_flag else "No" }}
+        {% if suggested_owner %}
+          <br/><strong>Suggested owner</strong>: <code>{{ suggested_owner.short_code }}</code>
+        {% endif %}
+      </div>
+
+      <div style="height:10px"></div>
+      <table class="table">
+        <tr><th>IOC Value (raw)</th><td><code>{{ sub.ioc_value }}</code></td></tr>
+        <tr><th>Observed Behavior (raw)</th><td>{{ sub.observed_behavior }}</td></tr>
+        <tr><th>Internal Reference (not published)</th><td><code>{{ sub.internal_reference_id }}</code></td></tr>
+        <tr><th>Asset Identifier (restricted)</th><td><code>{{ sub.asset_identifier }}</code></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Automated flags</h2>
+      {% if flags|length == 0 %}
+        <div class="note">No flags.</div>
+      {% else %}
+        <table class="table">
+          <tr><th>Field</th><th>Value</th><th>Rule</th></tr>
+          {% for f in flags %}
+            <tr>
+              <td>{{ f.field_name }}</td>
+              <td><code>{{ f.flagged_value }}</code></td>
+              <td>{{ f.detection_rule }}</td>
+            </tr>
+          {% endfor %}
+        </table>
+      {% endif %}
+      <div style="height:10px"></div>
+      <div class="note">
+        Tip: you can paste a JSON map into <em>Replacement map</em> to quickly redact repeated values.
+      </div>
+    </div>
+  </div>
+
+  <div style="height:16px"></div>
+  <div class="card">
+    <h2>Decision + Sanitization</h2>
+    <form method="post">
+      <div class="row">
+        <div>
+          <label>Decision</label>
+          <select name="decision" required>
+            {% for d in decisions %}
+              <option value="{{ d.value }}">{{ d.value }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label>Disclosure owning institution (short code, optional)</label>
+          <select name="disclosure_institution">
+            <option value="">(auto / none)</option>
+            {% for inst in institutions %}
+              <option value="{{ inst.short_code }}">{{ inst.short_code }} — {{ inst.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <label>Rationale (required for Reject/Return)</label>
+      <textarea name="rationale" placeholder="Explain why rejected or what to amend"></textarea>
+
+      <div class="row">
+        <div>
+          <label>Replacement map JSON (optional)</label>
+          <textarea name="replacements_json" placeholder='{"student123@unc.edu":"[redacted]","host1.unc.edu":"[redacted-host]"}'></textarea>
+        </div>
+        <div>
+          <label>Sanitization actions applied (audit trail)</label>
+          <textarea name="sanitization_actions" placeholder="List edits + reasons (e.g. removed account name matched student record pattern)"></textarea>
+        </div>
+      </div>
+
+      <label>Sanitized IOC Value (leave blank to auto-apply replacements)</label>
+      <textarea name="sanitized_ioc_value"></textarea>
+
+      <label>Sanitized Observed Behavior (leave blank to auto-apply replacements)</label>
+      <textarea name="sanitized_observed_behavior"></textarea>
+
+      <label>Sanitized Recommended Action (leave blank to auto-apply replacements)</label>
+      <textarea name="sanitized_recommended_action"></textarea>
+
+      <div style="height:12px"></div>
+      <button class="btn ok" type="submit">Save decision</button>
+      <a class="btn" href="/analyst/queue">Back</a>
+    </form>
+  </div>
+{% endblock %}
+

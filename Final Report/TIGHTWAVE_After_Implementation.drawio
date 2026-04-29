@@ -1,0 +1,178 @@
+<mxfile host="app.diagrams.net" modified="2026-04-26T00:00:00.000Z" version="21.0.0" type="device">
+  <diagram id="after-page" name="After Implementation (TIGHTWAVE)">
+    <mxGraphModel dx="4074" dy="3280" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1950" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="a_title" value="AFTER: TIGHTWAVE System Architecture — NONI-UCTISS Five-Layer Design" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="60" y="20" width="1380" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_z1bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1ecf1;strokeColor=#0c5460;strokeWidth=2;opacity=50;arcSize=3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="80" width="1420" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_z1lbl" value="&lt;b&gt;EXTERNAL ACCESS ZONE — Submitter Tier&lt;/b&gt;   |   Institutional SSO  ·  TLS 1.2+ Encryption in Transit" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#0c5460;" parent="1" vertex="1">
+          <mxGeometry x="62" y="88" width="1000" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_webform" value="&lt;b&gt;Submission Web Form&lt;/b&gt;&lt;br&gt;(Submitter Portal)&lt;br&gt;HTTPS / Institutional SSO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0c5460;fontSize=11;align=center;" parent="1" vertex="1">
+          <mxGeometry x="160" y="122" width="210" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_splunk" value="&lt;b&gt;Splunk Automated Export&lt;/b&gt;&lt;br&gt;(Structured IOC Export)&lt;br&gt;HTTPS / Institutional SSO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0c5460;fontSize=11;align=center;" parent="1" vertex="1">
+          <mxGeometry x="480" y="122" width="230" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_inst_note" value="&lt;i&gt;Authorized campus security personnel from&lt;br&gt;9 UN System member institutions&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#0c5460;" parent="1" vertex="1">
+          <mxGeometry x="850" y="145" width="520" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_l1bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eaed;strokeColor=#5f6368;opacity=70;arcSize=3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="300" width="1420" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_l1lbl" value="&lt;b&gt;LAYER 1 — Submission Intake&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#3c4043;" parent="1" vertex="1">
+          <mxGeometry x="62" y="308" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_intake" value="&lt;b&gt;Intake Validation&lt;/b&gt;&lt;br&gt;  Required field enforcement   •   IOC type / format syntax validation&lt;br&gt;  Submission ID assignment (NONI-YYYYMMDD-NNNN)   •   Hash subtype auto-detection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5f6368;fontSize=11;align=left;spacingLeft=12;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="320" y="322" width="760" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_l2bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eaed;strokeColor=#5f6368;opacity=70;arcSize=3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="455" width="1420" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_l2lbl" value="&lt;b&gt;LAYER 2 — Automated Pre-Processing&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#3c4043;" parent="1" vertex="1">
+          <mxGeometry x="62" y="463" width="500" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_pii" value="&lt;b&gt;PII and Hostname Pattern Matching&lt;/b&gt;&lt;br&gt;  Regex-based PII detection (email addresses, names, student IDs)&lt;br&gt;  Institutional hostname lookup via DS5 reference table&lt;br&gt;  Per-field PII flag generation   •   Targeted Disclosure Flag evaluation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5f6368;fontSize=11;align=left;spacingLeft=12;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="130" y="492" width="530" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_ds1" value="&lt;b&gt;DS1&lt;/b&gt;&lt;br&gt;Submission Queue&lt;br&gt;&lt;br&gt;Encrypted at rest" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=11;align=center;" parent="1" vertex="1">
+          <mxGeometry x="920" y="492" width="190" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_z2bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8d7da;strokeColor=#842029;strokeWidth=2;opacity=50;arcSize=3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="660" width="1420" height="255" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_z2lbl" value="&lt;b&gt;NONI SECURE PROCESSING ZONE — Analyst Tier&lt;/b&gt;   |   Multi-Factor Authentication Required  ·  Access Restricted to NONI Staff Only" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#842029;" parent="1" vertex="1">
+          <mxGeometry x="62" y="668" width="1200" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_l3lbl" value="&lt;b&gt;LAYER 3 — Analyst Review and Sanitization&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#842029;" parent="1" vertex="1">
+          <mxGeometry x="62" y="695" width="600" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_analyst" value="&lt;b&gt;NONI SOC Analyst — Review Workspace&lt;/b&gt;&lt;br&gt;&lt;br&gt;  Review PII flags: confirm or dismiss each flagged field&lt;br&gt;  Apply field-level sanitization edits (each action logged)&lt;br&gt;  Mandatory interstitial screen: Targeted Disclosure routing (when Flag = True)&lt;br&gt;  Issue Review Decision: Approve / Reject / Return for Amendment&lt;br&gt;  All decisions and events automatically written to DS4 (Audit Log)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#842029;fontSize=11;align=left;spacingLeft=12;verticalAlign=top;spacingTop=10;" parent="1" vertex="1">
+          <mxGeometry x="130" y="720" width="570" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_ds2" value="&lt;b&gt;DS2&lt;/b&gt;&lt;br&gt;Pre-Sanitization&lt;br&gt;Record Store&lt;br&gt;&lt;br&gt;Unredacted — NONI staff only&lt;br&gt;Encrypted at rest" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#000000;fontSize=11;align=center;" parent="1" vertex="1">
+          <mxGeometry x="920" y="715" width="210" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_z3bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d4edda;strokeColor=#155724;strokeWidth=2;opacity=50;arcSize=3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="940" width="1420" height="480" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_z3lbl" value="&lt;b&gt;PUBLICATION AND STORAGE ZONE&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#155724;" parent="1" vertex="1">
+          <mxGeometry x="62" y="948" width="600" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_l4lbl" value="&lt;b&gt;LAYER 4 — Feed Publication&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#155724;" parent="1" vertex="1">
+          <mxGeometry x="62" y="976" width="400" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_l5lbl" value="&lt;b&gt;LAYER 5 — Targeted Disclosure&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#155724;" parent="1" vertex="1">
+          <mxGeometry x="820" y="976" width="400" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_ds3" value="&lt;b&gt;DS3&lt;/b&gt;&lt;br&gt;Approved IOC Store&lt;br&gt;&lt;br&gt;Sanitized records only&lt;br&gt;No PII / no asset IDs" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#c3e6cb;strokeColor=#155724;fontColor=#000000;fontSize=11;align=center;" parent="1" vertex="1">
+          <mxGeometry x="110" y="1005" width="200" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_otx" value="&lt;b&gt;AlienVault OTX&lt;/b&gt;&lt;br&gt;Private Subscriber Pulse&lt;br&gt;&lt;br&gt;TLS 1.2+ API connection&lt;br&gt;NONI-administered credentials" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#155724;fontSize=11;align=center;" parent="1" vertex="1">
+          <mxGeometry x="390" y="1020" width="230" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_tdmod" value="&lt;b&gt;Targeted Disclosure Module&lt;/b&gt;&lt;br&gt;&lt;br&gt;Authenticated, point-to-point channel&lt;br&gt;Payload: Asset Identifier + sanitized IOC context&lt;br&gt;Recipient: Owning Institution ONLY&lt;br&gt;Bypasses OTX feed entirely" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#155724;fontSize=11;align=left;spacingLeft=12;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="800" y="1005" width="380" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_ds4" value="&lt;b&gt;DS4&lt;/b&gt;&lt;br&gt;Audit Log&lt;br&gt;&lt;br&gt;Append-only&lt;br&gt;Tamper-evident&lt;br&gt;All lifecycle events" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#c3e6cb;strokeColor=#155724;fontColor=#000000;fontSize=11;align=center;" parent="1" vertex="1">
+          <mxGeometry x="110" y="1215" width="200" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_ds5" value="&lt;b&gt;DS5&lt;/b&gt;&lt;br&gt;Subscriber Registry and&lt;br&gt;Institutional Hostname Reference&lt;br&gt;&lt;br&gt;NONI-managed opt-in / opt-out&lt;br&gt;Credential provisioning" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#c3e6cb;strokeColor=#155724;fontColor=#000000;fontSize=11;align=center;" parent="1" vertex="1">
+          <mxGeometry x="490" y="1215" width="240" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_recbg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3cd;strokeColor=#856404;strokeWidth=2;opacity=50;arcSize=3;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1445" width="1420" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_reclbl" value="&lt;b&gt;EXTERNAL RECIPIENTS&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#856404;" parent="1" vertex="1">
+          <mxGeometry x="62" y="1453" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_subs" value="&lt;b&gt;Subscriber Institutions&lt;/b&gt;&lt;br&gt;9 UN System Member Institutions&lt;br&gt;&lt;br&gt;Receive sanitized OTX feed entries&lt;br&gt;(No PII, no asset identifiers)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#856404;fontSize=11;align=center;" parent="1" vertex="1">
+          <mxGeometry x="210" y="1475" width="280" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_owner" value="&lt;b&gt;Owning Institution&lt;/b&gt;&lt;br&gt;Named recipient of targeted disclosure only&lt;br&gt;&lt;br&gt;Receives: unredacted asset identifier&lt;br&gt;plus sanitized IOC context" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#856404;fontSize=11;align=center;" parent="1" vertex="1">
+          <mxGeometry x="860" y="1475" width="290" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_c1" value="HTTPS · SSO" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#0c5460;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#0c5460;" parent="1" source="a_webform" target="a_intake" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_c2" value="HTTPS · SSO" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#0c5460;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#0c5460;" parent="1" source="a_splunk" target="a_intake" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_c3" value="Validated submission" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#5f6368;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;" parent="1" source="a_intake" target="a_pii" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_c4" value="Flagged + queued" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#5f6368;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;" parent="1" source="a_pii" target="a_ds1" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_c5" value="Dequeue for review" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#842029;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#842029;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="a_ds1" target="a_analyst" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1015" y="640"/>
+              <mxPoint x="415" y="640"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_c6" value="Full audit record (all outcomes)" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#842029;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#842029;" parent="1" source="a_analyst" target="a_ds2" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_c7" value="Sanitized record (Approved only)" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#155724;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#155724;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" parent="1" source="a_analyst" target="a_ds3" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="415" y="922"/>
+              <mxPoint x="210" y="922"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_c8" value="Asset Identifier (Disclosure Flag = True)" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#155724;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#155724;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="a_analyst" target="a_tdmod" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="807"/>
+              <mxPoint x="730" y="922"/>
+              <mxPoint x="990" y="922"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_c9" value="Approved IOC record" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#155724;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#155724;" parent="1" source="a_ds3" target="a_otx" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_c10" value="Sanitized IOC feed entries" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#856404;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#856404;" parent="1" source="a_otx" target="a_subs" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_c11" value="Unredacted asset identifier (authenticated channel)" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#856404;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#856404;" parent="1" source="a_tdmod" target="a_owner" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_c12" value="Hostname reference" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#888888;strokeWidth=1;endArrow=open;endFill=0;fontSize=9;fontColor=#888888;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="a_ds5" target="a_pii" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1470" y="1267"/>
+              <mxPoint x="1470" y="552"/>
+              <mxPoint x="660" y="552"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_c13" value="Institution lookup" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#888888;strokeWidth=1;endArrow=open;endFill=0;fontSize=9;fontColor=#888888;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="a_ds5" target="a_analyst" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1450" y="1337"/>
+              <mxPoint x="1450" y="807"/>
+              <mxPoint x="700" y="807"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_c14" value="All events logged" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#155724;strokeWidth=1;endArrow=open;endFill=0;fontSize=9;fontColor=#155724;exitX=0;exitY=1;exitDx=0;exitDy=0;" parent="1" source="a_analyst" target="a_ds4" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="30" y="895"/>
+              <mxPoint x="30" y="1302"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

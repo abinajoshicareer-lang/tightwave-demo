@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="grid">
+    <div class="card">
+      <h2>What this MVP does</h2>
+      <div class="note">
+        - Submitters create IOC submissions (web form).<br/>
+        - Intake generates a <code>NONI-YYYYMMDD-NNNN</code> ID and flags likely PII/hostnames.<br/>
+        - NONI analysts review, sanitize, approve/reject/return.<br/>
+        - Approved records are published to a sanitized feed; targeted disclosures are restricted to the owning institution.<br/>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Login for the UI</h2>
+      <div class="note">
+        Use <a href="/login">Login</a> to store a demo API key in a cookie, then click through the workflow.
+        You can still use <code>X-API-Key</code> headers for API clients.
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

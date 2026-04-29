@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Sanitized Feed (mock OTX pulse)</h2>
+    <div class="note">Approved records only. Asset identifiers never appear here.</div>
+    {% if items|length == 0 %}
+      <div class="note">No published records yet.</div>
+    {% else %}
+      <table class="table">
+        <tr><th>Submission</th><th>IOC Type</th><th>IOC Value</th><th>Published</th><th>Targeted Disclosure</th></tr>
+        {% for s in items %}
+          <tr>
+            <td><code>{{ s.submission_id }}</code></td>
+            <td>{{ s.ioc_type.value }}</td>
+            <td><code>{{ s.approved_ioc.sanitized_ioc_value if s.approved_ioc else "" }}</code></td>
+            <td class="muted">{{ s.approved_ioc.published_at if s.approved_ioc else "" }}</td>
+            <td>{{ "Yes" if s.targeted_disclosure_flag else "No" }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}
+

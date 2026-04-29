@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Submission Status</h2>
+    <div class="note">
+      <strong>Submission ID</strong>: <code>{{ sub.submission_id }}</code><br/>
+      <strong>Status</strong>:
+      {% if sub.status == "Published" %}
+        <span class="badge ok">{{ sub.status }}</span>
+      {% elif sub.status in ["Rejected"] %}
+        <span class="badge bad">{{ sub.status }}</span>
+      {% else %}
+        <span class="badge neutral">{{ sub.status }}</span>
+      {% endif %}
+    </div>
+
+    <div style="height:10px"></div>
+    <table class="table">
+      <tr><th>IOC Type</th><td>{{ sub.ioc_type.value }}</td></tr>
+      <tr><th>IOC Value</th><td><code>{{ sub.ioc_value }}</code></td></tr>
+      <tr><th>Observed Behavior</th><td>{{ sub.observed_behavior }}</td></tr>
+      <tr><th>Targeted Disclosure</th><td>{{ "Yes" if sub.targeted_disclosure_flag else "No" }}</td></tr>
+    </table>
+  </div>
+
+  <div style="height:16px"></div>
+  <div class="card">
+    <h2>Automated flags (PII/hostname heuristics)</h2>
+    {% if flags|length == 0 %}
+      <div class="note">No flags were generated.</div>
+    {% else %}
+      <table class="table">
+        <tr><th>Field</th><th>Value</th><th>Rule</th><th>Status</th></tr>
+        {% for f in flags %}
+          <tr>
+            <td>{{ f.field_name }}</td>
+            <td><code>{{ f.flagged_value }}</code></td>
+            <td>{{ f.detection_rule }}</td>
+            <td>{{ f.status }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}
+

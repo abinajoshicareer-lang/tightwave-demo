@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Login (demo)</h2>
+    <div class="note">
+      This stores the selected API key in a cookie (<code>{{ "tightwave_api_key" }}</code>) so you can use the UI without a header extension.
+    </div>
+    <form method="post">
+      <input type="hidden" name="next" value="{{ next }}" />
+      <label>Select a demo user</label>
+      <select name="api_key" required>
+        {% for u in users %}
+          <option value="{{ u.api_key }}">{{ u.role.value }} — {{ u.username }}</option>
+        {% endfor %}
+      </select>
+      <div style="height:14px"></div>
+      <button class="btn ok" type="submit">Login</button>
+      <a class="btn" href="/">Cancel</a>
+    </form>
+  </div>
+{% endblock %}
+

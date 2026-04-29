@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+tightwave.db
+.DS_Store

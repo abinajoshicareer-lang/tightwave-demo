@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Analyst Queue</h2>
+    <div class="note">Pending submissions are in DS1; review actions create DS2/DS3/DS4 records.</div>
+    {% if queued|length == 0 %}
+      <div class="note">Queue is empty.</div>
+    {% else %}
+      <table class="table">
+        <tr><th>Submission ID</th><th>Submitted</th><th>IOC Type</th><th>Targeted Disclosure</th><th>Action</th></tr>
+        {% for s in queued %}
+          <tr>
+            <td><code>{{ s.submission_id }}</code></td>
+            <td class="muted">{{ s.created_at }}</td>
+            <td>{{ s.ioc_type.value }}</td>
+            <td>{{ "Yes" if s.targeted_disclosure_flag else "No" }}</td>
+            <td><a class="btn" href="/analyst/review/{{ s.submission_id }}">Review</a></td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% endif %}
+  </div>
+
+  <div style="height:16px"></div>
+  <div class="card">
+    <h2>Recently returned for amendment</h2>
+    {% if returned|length == 0 %}
+      <div class="note">No recent returned submissions.</div>
+    {% else %}
+      <table class="table">
+        <tr><th>Submission ID</th><th>Submitted</th><th>IOC Type</th><th>Status</th></tr>
+        {% for s in returned %}
+          <tr>
+            <td><code>{{ s.submission_id }}</code></td>
+            <td class="muted">{{ s.created_at }}</td>
+            <td>{{ s.ioc_type.value }}</td>
+            <td><span class="badge neutral">{{ s.status }}</span></td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}
+

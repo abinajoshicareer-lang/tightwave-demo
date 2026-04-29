@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net" modified="2026-04-26T00:00:00.000Z" version="21.0.0" type="device">
+  <diagram id="before-page" name="Before Implementation">
+    <mxGraphModel dx="968" dy="1312" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="b_title" value="BEFORE: Pre-Implementation Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="80" y="20" width="1000" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_subtitle" value="Ad Hoc, Unstructured Email-Based Threat Sharing — No Formal System Exists" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontStyle=2;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="80" y="68" width="1000" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_csa1" value="&lt;b&gt;Campus Security Analyst&lt;/b&gt;&lt;br&gt;UN Millard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;arcSize=50;align=center;" parent="1" vertex="1">
+          <mxGeometry x="60" y="160" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_csa2" value="&lt;b&gt;Campus Security Analyst&lt;/b&gt;&lt;br&gt;UN Columbus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;arcSize=50;align=center;" parent="1" vertex="1">
+          <mxGeometry x="60" y="320" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_csa3" value="&lt;b&gt;Campus Security Analysts&lt;/b&gt;&lt;br&gt;7 Other Member Institutions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;arcSize=50;align=center;" parent="1" vertex="1">
+          <mxGeometry x="60" y="480" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_email" value="&lt;b&gt;Unstructured Email&lt;/b&gt;&lt;br&gt;&lt;br&gt;• No standard format&lt;br&gt;• No required fields&lt;br&gt;• No PII sanitization&lt;br&gt;• No acknowledgment required&lt;br&gt;• No persistent record" style="shape=cloud;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=center;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="340" y="240" width="300" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_noni" value="&lt;b&gt;NONI SOC Analyst&lt;/b&gt;&lt;br&gt;&lt;i&gt;Informal, ad hoc triage only.&lt;/i&gt;&lt;br&gt;No standardized workflow." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;" parent="1" vertex="1">
+          <mxGeometry x="800" y="200" width="230" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_peer" value="&lt;b&gt;Peer Institution Security Staff&lt;/b&gt;&lt;br&gt;&lt;i&gt;No defined recipient role.&lt;/i&gt;&lt;br&gt;May forward to unauthorized parties." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;" parent="1" vertex="1">
+          <mxGeometry x="800" y="400" width="230" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_e1" value="ad hoc / optional" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#9999aa;endArrow=open;endFill=0;fontSize=10;fontColor=#999999;" parent="1" source="b_csa1" target="b_email" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_e2" value="" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#9999aa;endArrow=open;endFill=0;" parent="1" source="b_csa2" target="b_email" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_e3" value="" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#9999aa;endArrow=open;endFill=0;" parent="1" source="b_csa3" target="b_email" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_e4" value="" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#9999aa;endArrow=open;endFill=0;" parent="1" source="b_email" target="b_noni" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_e5" value="" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#9999aa;endArrow=open;endFill=0;" parent="1" source="b_email" target="b_peer" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_gaps" value="&lt;b&gt;ARCHITECTURAL GAPS — No Formal Architecture Exists&lt;/b&gt;&lt;br&gt;&lt;br&gt;  No submission intake or validation layer&lt;br&gt;  No PII / FERPA sanitization checkpoint — protected data moves unfiltered&lt;br&gt;  No access control — any recipient may forward intelligence to parties outside the UN System&lt;br&gt;  No persistent data store — intelligence is lost when the email thread closes&lt;br&gt;  No structured data model, controlled vocabulary, or reference ID system&lt;br&gt;  No audit trail or tamper-evident record of any submission, review, or disclosure action" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8d7da;strokeColor=#842029;strokeWidth=2;fontColor=#000000;align=left;spacingLeft=14;spacingTop=8;fontSize=12;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="60" y="640" width="980" height="195" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

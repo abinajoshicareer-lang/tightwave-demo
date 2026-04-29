@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Targeted Disclosures</h2>
+    <div class="note">
+      Submitters only see disclosures for <strong>their</strong> institution. Analysts/Admin see all.
+    </div>
+    {% if items|length == 0 %}
+      <div class="note">No disclosures available.</div>
+    {% else %}
+      <table class="table">
+        <tr><th>Submission</th><th>Owning institution</th><th>Asset Identifier (restricted)</th><th>Ack</th><th>Action</th></tr>
+        {% for s in items %}
+          <tr>
+            <td><code>{{ s.submission_id }}</code></td>
+            <td><code>{{ s.disclosure.owning_institution.short_code }}</code></td>
+            <td><code>{{ s.disclosure.asset_identifier }}</code></td>
+            <td>
+              {% if s.disclosure.acknowledged %}
+                <span class="badge ok">Acknowledged</span>
+              {% else %}
+                <span class="badge neutral">Pending</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if not s.disclosure.acknowledged %}
+                <form method="post" action="/disclosures/{{ s.submission_id }}/ack">
+                  <button class="btn" type="submit">Acknowledge</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% endif %}
+  </div>
+{% endblock %}
+

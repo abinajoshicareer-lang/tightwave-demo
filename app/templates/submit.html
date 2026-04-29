@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Submit IOC</h2>
+    <div class="note">Requires <code>X-API-Key</code> for a submitter account.</div>
+    <form method="post">
+      <div class="row">
+        <div>
+          <label>IOC Type</label>
+          <select name="ioc_type" required>
+            {% for t in ioc_types %}
+              <option value="{{ t.value }}">{{ t.value }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label>Confidence (1-100, optional)</label>
+          <input name="confidence" placeholder="e.g. 80" />
+        </div>
+      </div>
+
+      <label>IOC Value</label>
+      <textarea name="ioc_value" required placeholder="IP, domain, URL, hash, email, or rule text"></textarea>
+
+      <label>Observed Behavior Description</label>
+      <textarea name="observed_behavior" placeholder="Context for subscribers (avoid PII)"></textarea>
+
+      <div class="row">
+        <div>
+          <label>Internal Reference Identifier (ticket/case, not published)</label>
+          <input name="internal_reference_id" placeholder="e.g. INC-12345" />
+        </div>
+        <div>
+          <label>Threat Actor / Campaign (optional)</label>
+          <input name="attribution" placeholder="e.g. EvilProxy / TAxxxx" />
+        </div>
+      </div>
+
+      <label>Recommended Defensive Action (optional)</label>
+      <textarea name="recommended_action" placeholder="Suggested mitigations (avoid internal-only details)"></textarea>
+
+      <div class="card" style="margin-top:14px;">
+        <h2 style="margin-bottom:6px;">Targeted Disclosure</h2>
+        <div class="note">Use this only when the submission contains an <strong>asset identifier</strong> belonging to a peer institution. Asset identifiers are never published to the feed.</div>
+        <label><input type="checkbox" name="targeted_disclosure_flag" value="on" /> Targeted Disclosure Flag</label>
+        <div class="row">
+          <div>
+            <label>Targeted Disclosure Institution (short code, optional)</label>
+            <input name="targeted_disclosure_institution" placeholder="e.g. UNM or UNC" />
+          </div>
+          <div>
+            <label>Asset Identifier (email/hostname/account)</label>
+            <input name="asset_identifier" placeholder="e.g. student123@unc.edu or host1.unc.edu" />
+          </div>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+      <button class="btn ok" type="submit">Submit</button>
+    </form>
+  </div>
+{% endblock %}
+

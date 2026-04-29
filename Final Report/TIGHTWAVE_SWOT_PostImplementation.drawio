@@ -1,0 +1,219 @@
+<mxfile host="app.diagrams.net" modified="2026-04-26T00:00:00.000Z" version="21.0.0" type="device">
+  <diagram id="swot-post" name="SWOT Analysis (Post-Implementation)">
+    <mxGraphModel dx="1422" dy="762" grid="0" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="0" page="1" pageScale="1" pageWidth="1400" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ── Title ── -->
+        <mxCell id="title"
+          value="TIGHTWAVE — SWOT Analysis (Post-Implementation)"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="18" width="1280" height="44" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="subtitle"
+          value="Reflects the organizational and technical environment following system design, usability testing, and Phase 4 pilot deployment."
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=2;fontColor=#555555;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="58" width="1280" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════
+             STRENGTHS  (top-left, green)
+             ═══════════════════════════════════════ -->
+        <mxCell id="s_bg"
+          value=""
+          style="rounded=2;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;opacity=60;"
+          vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="650" height="430" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s_header"
+          value="STRENGTHS"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#2d6a2d;"
+          vertex="1" parent="1">
+          <mxGeometry x="40" y="95" width="650" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s_divider"
+          value=""
+          style="line;strokeColor=#82b366;strokeWidth=1.5;fillColor=none;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="132" width="610" height="10" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s_content"
+          value="&lt;ul style='margin:6px 0 0 0; padding-left:18px; line-height:1.7;'&gt;
+&lt;li&gt;Formal five-layer architecture fully replaces the ad hoc email workflow&lt;/li&gt;
+&lt;li&gt;FERPA compliance is structurally enforced — mandatory analyst review and automated PII flagging create a two-layer sanitization checkpoint&lt;/li&gt;
+&lt;li&gt;Tamper-evident audit log (DS4) provides full lifecycle accountability and regulatory evidentiary record&lt;/li&gt;
+&lt;li&gt;Targeted disclosure protocol protects institutional confidentiality while enabling timely asset-level remediation&lt;/li&gt;
+&lt;li&gt;Submission ID system creates a persistent, searchable, versioned record of all cross-institutional threat activity&lt;/li&gt;
+&lt;li&gt;Usability testing validated and refined both interfaces — hash auto-detection and inline PII flag display reduce errors and analyst cognitive load&lt;/li&gt;
+&lt;/ul&gt;"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;spacingLeft=8;spacingTop=4;"
+          vertex="1" parent="1">
+          <mxGeometry x="48" y="142" width="634" height="365" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════
+             WEAKNESSES  (top-right, red)
+             ═══════════════════════════════════════ -->
+        <mxCell id="w_bg"
+          value=""
+          style="rounded=2;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;opacity=60;"
+          vertex="1" parent="1">
+          <mxGeometry x="710" y="90" width="650" height="430" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="w_header"
+          value="WEAKNESSES"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#8b1a1a;"
+          vertex="1" parent="1">
+          <mxGeometry x="710" y="95" width="650" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="w_divider"
+          value=""
+          style="line;strokeColor=#b85450;strokeWidth=1.5;fillColor=none;"
+          vertex="1" parent="1">
+          <mxGeometry x="730" y="132" width="610" height="10" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="w_content"
+          value="&lt;ul style='margin:6px 0 0 0; padding-left:18px; line-height:1.7;'&gt;
+&lt;li&gt;Submission participation remains voluntary — the system cannot compel reporting from campus analysts&lt;/li&gt;
+&lt;li&gt;Four-hour SLA may prove difficult to maintain as submission volume grows beyond pilot scale&lt;/li&gt;
+&lt;li&gt;NONI analyst review creates a single staffing-dependent chokepoint; no redundant review tier exists&lt;/li&gt;
+&lt;li&gt;Splunk export integration depends on campus-level configurations that vary across institutions&lt;/li&gt;
+&lt;li&gt;No automated IOC correlation engine — analysts must manually assess overlap between submissions&lt;/li&gt;
+&lt;/ul&gt;"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;spacingLeft=8;spacingTop=4;"
+          vertex="1" parent="1">
+          <mxGeometry x="718" y="142" width="634" height="365" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════
+             OPPORTUNITIES  (bottom-left, blue)
+             ═══════════════════════════════════════ -->
+        <mxCell id="o_bg"
+          value=""
+          style="rounded=2;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;opacity=60;"
+          vertex="1" parent="1">
+          <mxGeometry x="40" y="540" width="650" height="430" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="o_header"
+          value="OPPORTUNITIES"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1a3d6b;"
+          vertex="1" parent="1">
+          <mxGeometry x="40" y="545" width="650" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="o_divider"
+          value=""
+          style="line;strokeColor=#6c8ebf;strokeWidth=1.5;fillColor=none;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="582" width="610" height="10" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="o_content"
+          value="&lt;ul style='margin:6px 0 0 0; padding-left:18px; line-height:1.7;'&gt;
+&lt;li&gt;Pilot dataset provides a real-world validation baseline for full rollout to all nine institutions&lt;/li&gt;
+&lt;li&gt;Historical IOC store (DS3) is actively accumulating — analytical reporting and grant application value is now achievable&lt;/li&gt;
+&lt;li&gt;System positions NONI as a regional threat intelligence hub; adoption by the Nebraska Board of Regents or broader higher education consortium is a credible near-term opportunity&lt;/li&gt;
+&lt;li&gt;Existing architecture provides a natural foundation for Phase 2 Splunk / SIEM integration, currently deferred&lt;/li&gt;
+&lt;li&gt;STIX 2.x and TAXII layer could enable machine-to-machine feed consumption, significantly expanding the subscriber value proposition&lt;/li&gt;
+&lt;/ul&gt;"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;spacingLeft=8;spacingTop=4;"
+          vertex="1" parent="1">
+          <mxGeometry x="48" y="592" width="634" height="365" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════
+             THREATS  (bottom-right, amber)
+             ═══════════════════════════════════════ -->
+        <mxCell id="t_bg"
+          value=""
+          style="rounded=2;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;opacity=70;"
+          vertex="1" parent="1">
+          <mxGeometry x="710" y="540" width="650" height="430" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="t_header"
+          value="THREATS"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#7d5a00;"
+          vertex="1" parent="1">
+          <mxGeometry x="710" y="545" width="650" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="t_divider"
+          value=""
+          style="line;strokeColor=#d6b656;strokeWidth=1.5;fillColor=none;"
+          vertex="1" parent="1">
+          <mxGeometry x="730" y="582" width="610" height="10" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="t_content"
+          value="&lt;ul style='margin:6px 0 0 0; padding-left:18px; line-height:1.7;'&gt;
+&lt;li&gt;NONI analyst capacity bottleneck risk is now real and measurable — SLA pressure will increase directly with adoption success&lt;/li&gt;
+&lt;li&gt;AlienVault OTX platform security incident or service disruption could suspend the feed; contingency migration plan must be actively maintained&lt;/li&gt;
+&lt;li&gt;Institutional inertia at the seven non-pilot institutions may slow full rollout if pilot outcomes are not communicated effectively to campus CISOs&lt;/li&gt;
+&lt;li&gt;Threat actor techniques continue to evolve; IOC-type coverage may require expansion faster than the controlled vocabulary revision cycle anticipates&lt;/li&gt;
+&lt;/ul&gt;"
+          style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;spacingLeft=8;spacingTop=4;"
+          vertex="1" parent="1">
+          <mxGeometry x="718" y="592" width="634" height="365" as="geometry"/>
+        </mxCell>
+
+        <!-- ── Center axis labels ── -->
+        <mxCell id="axis_h"
+          value=""
+          style="line;strokeColor=#888888;strokeWidth=1;dashed=1;fillColor=none;"
+          vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="1320" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="axis_v"
+          value=""
+          style="line;strokeColor=#888888;strokeWidth=1;dashed=1;fillColor=none;rotation=-90;"
+          vertex="1" parent="1">
+          <mxGeometry x="375" y="245" width="490" height="10" as="geometry"/>
+        </mxCell>
+
+        <!-- Internal / Helpful label -->
+        <mxCell id="lbl_internal"
+          value="INTERNAL"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#888888;rotation=-90;"
+          vertex="1" parent="1">
+          <mxGeometry x="10" y="255" width="70" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- External / Harmful label -->
+        <mxCell id="lbl_external"
+          value="EXTERNAL"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#888888;rotation=-90;"
+          vertex="1" parent="1">
+          <mxGeometry x="10" y="620" width="70" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- Helpful / Harmful top labels -->
+        <mxCell id="lbl_helpful"
+          value="HELPFUL"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#888888;"
+          vertex="1" parent="1">
+          <mxGeometry x="140" y="68" width="420" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lbl_harmful"
+          value="HARMFUL"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#888888;"
+          vertex="1" parent="1">
+          <mxGeometry x="810" y="68" width="420" height="20" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
